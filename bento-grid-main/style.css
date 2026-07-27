@@ -1,0 +1,78 @@
+/* Color Guide */
+:root {
+  --bento-purple: #7a31f2;
+  --bento-yellow: #ffda62;
+  --bento-light-purple: #dacffc;
+  --bento-white: #ffffff;
+  --bento-light-gray: #f5f5f5;
+  --bento-dark: #121212;
+}
+
+body {
+  background-color: var(--bento-light-gray);
+  font-family: 'Inter', sans-serif;
+  padding: 20px 0;
+}
+
+/* Card Element Standardizing with Shadows */
+.bento-card {
+  border: none !important;
+  border-radius: 20px !important;
+  padding: 32px;
+  overflow: hidden;
+  /* drop shadow */
+  box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.04), 0px 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.bento-card h2, .bento-card h1 {
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+/* Base Mobile Column (Flattens into visual order) */
+.bento-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Image Scalers & Fit Containment */
+.bento-card img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Keeps images responsive and vertically centered inside grids */
+.custom-stars-img {
+  max-width: 190px;
+}
+
+/* Desktop Grid Blueprint Alignment */
+@media (min-width: 992px) {
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, auto);
+    gap: 30px;
+    max-width: 1120px;
+    margin: 0 auto;
+    /* Explicit desktop blueprint template structural mapping */
+    grid-template-areas:
+      "left-col top-mid   top-mid   right-col"
+      "left-col mid-left  mid-right right-col"
+      "left-col bot-left  bot-mid   right-col"
+      "bot-far  bot-left  bot-mid   right-col";
+  }
+
+  /* Structural mappings */
+  .box-create-post { grid-area: left-col; }
+  .box-ten-x       { grid-area: top-mid; }
+  .box-platforms   { grid-area: mid-left; }
+  .box-schedule    { grid-area: mid-right; }
+  .box-optimize    { grid-area: right-col; }
+  .box-ai-content  { grid-area: bot-far; }
+  .box-followers   { grid-area: bot-left; }
+  .box-growth      { grid-area: bot-mid; }
+  
+}
